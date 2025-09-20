@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mockups - Buscador de Destinos Turísticos</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            font-size: 28px;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid white;
+            color: white;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        .module-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 15px 0;
+            margin: 20px 0;
+            scrollbar-width: thin;
+        }
+        
+        .module-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .module-btn:hover {
+            background: #f0f0f0;
+        }
+        
+        .module-btn.active {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+        
+        .mockup-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            min-height: 500px;
+        }
+        
+        .mockup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .mockup-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .mockup-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        /* MP01: Buscador de Destinos */
+        .search-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .filters-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        .filter-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .search-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .destination-card {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .card-image {
+            height: 160px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .card-content {
+            padding: 15px;
+        }
+        
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .card-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* MP02: Descripción del Lugar */
+        .destination-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .destination-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .gallery-main {
+            grid-column: span 2;
+            height: 250px;
+            background-color: #ddd;
+            border-radius: 8px;
+        }
+        
+        .gallery-thumb {
+            height: 100px;
+            background-color: #eee;
+            border-radius: 4px;
+        }
+        
+        .destination-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .info-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .info-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        /* MP03: Actividades */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .activity-card {
+            border: 1px solid #eaeaea;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .activity-image {
+            height: 160px;
+            background-color: #ddd;
+        }
+        
+        .activity-content {
+            padding: 15px;
+        }
+        
+        /* MP04: Recomendador */
+        .recommendation-panel {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .preference-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .recommendation-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .search-container,
+            .destination-detail,
+            .recommendation-panel {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-actions {
+                justify-content: center;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i>🌎</i>
+                <h1>ExploraDestinos</h1>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link" data-target="mp01">Destinos</a></li>
+                    <li><a href="#" class="nav-link" data-target="mp02">Lugares</a></li>
+                    <li><a href="#" class="nav-link" data-target="mp03">Actividades</a></li>
+                    <li><a href="#" class="nav-link" data-target="mp07">Restaurantes</a></li>
+                    <li><a href="#" class="nav-link" data-target="mp11">Guías</a></li>
+                </ul>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="btn btn-outline">Iniciar Sesión</button>
+                <button class="btn btn-primary">Registrarse</button>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="module-nav">
+            <button class="module-btn active" data-target="mp01">MP01: Buscador</button>
+            <button class="module-btn" data-target="mp02">MP02: Descripción</button>
+            <button class="module-btn" data-target="mp03">MP03: Actividades</button>
+            <button class="module-btn" data-target="mp04">MP04: Recomendador</button>
+            <button class="module-btn" data-target="mp05">MP05: Encuesta</button>
+            <button class="module-btn" data-target="mp06">MP06: Rutas</button>
+            <button class="module-btn" data-target="mp07">MP07: Restaurantes</button>
+            <button class="module-btn" data-target="mp08">MP08: Alertas</button>
+            <button class="module-btn" data-target="mp09">MP09: Traductor</button>
+            <button class="module-btn" data-target="mp10">MP10: Tecnología</button>
+            <button class="module-btn" data-target="mp11">MP11: Guías</button>
+            <button class="module-btn" data-target="mp12">MP12: Audioguías</button>
+            <button class="module-btn" data-target="mp13">MP13: Cultura</button>
+        </div>
+        
+        <!-- MP01: Buscador de Destinos -->
+        <div id="mp01" class="mockup-container">
+            <div class="mockup-header">
+                <h2 class="mockup-title">Buscador de Destinos Turísticos</h2>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar destino..." style="padding: 10px; width: 250px; border: 1px solid #ddd; border-radius: 4px;">
+                    <button class="btn btn-primary" style="margin-left: 5px;">Buscar</button>
+                </div>
+            </div>
+            
+            <div class="mockup-content">
+                <div class="search-container">
+                    <div class="filters-panel">
+                        <h3>Filtros de Búsqueda</h3>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Tipo de Destino</div>
+                            <div class="filter-options">
+                                <label class="filter-checkbox"><input type="checkbox"> Playa</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Montaña</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Ciudad</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Rural</label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Región</div>
+                            <div class="filter-options">
+                                <label class="filter-checkbox"><input type="checkbox"> Norte</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Sur</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Este</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Oeste</label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Clima</div>
+                            <div class="filter-options">
+                                <label class="filter-checkbox"><input type="checkbox"> Cálido</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Templado</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Frío</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%;">Aplicar Filtros</button>
+                    </div>
+                    
+                    <div class="search-results">
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #a5d6ee;"></div>
+                            <div class="card-content">
+                                <div class="card-title">Playa del Carmen</div>
+                                <div class="card-desc">Destino de playa con aguas cristalinas y vida nocturna vibrante.</div>
+                                <div class="card-footer">
+                                    <span>★★★★☆</span>
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver más</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #9ee7a5;"></div>
+                            <div class="card-content">
+                                <div class="card-title">Valle de Bravo</div>
+                                <div class="card-desc">Pueblo mágico con lago y actividades de aventura.</div>
+                                <div class="card-footer">
+                                    <span>★★★★★</span>
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver más</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #e7d29e;"></div>
+                            <div class="card-content">
+                                <div class="card-title">Guanajuato</div>
+                                <div class="card-desc">Ciudad histórica con arquitectura colonial y festivales culturales.</div>
+                                <div class="card-footer">
+                                    <span>★★★★☆</span>
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver más</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MP02: Descripción del Lugar -->
+        <div id="mp02" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">Descripción e Historia del Lugar - Playa del Carmen</h2>
+                <div>
+                    <button class="btn btn-outline" style="color: var(--dark); border-color: var(--dark);">Compartir</button>
+                    <button class="btn btn-primary">Guardar</button>
+                </div>
+            </div>
+            
+            <div class="mockup-content">
+                <div class="destination-detail">
+                    <div class="destination-gallery">
+                        <div class="gallery-main"></div>
+                        <div class="gallery-thumb"></div>
+                        <div class="gallery-thumb"></div>
+                        <div class="gallery-thumb"></div>
+                        <div class="gallery-thumb"></div>
+                    </div>
+                    
+                    <div class="destination-info">
+                        <div class="info-section">
+                            <div class="info-title">Historia</div>
+                            <p>Playa del Carmen era originalmente un pequeño pueblo de pescadores antes de convertirse en un destino turístico internacional. Su desarrollo comenzó en los años 90 y ahora es conocido por su vibrante Quinta Avenida y playas espectaculares.</p>
+                        </div>
+                        
+                        <div class="info-section">
+                            <div class="info-title">Cultura Local</div>
+                            <p>La cultura maya sigue siendo influyente en la región, con muchos residentes hablando maya además del español. La ciudad atrae a expatriados de todo el mundo, creando una mezcla cultural única.</p>
+                        </div>
+                        
+                        <div class="info-section">
+                            <div class="info-title">Eventos Importantes</div>
+                            <ul>
+                                <li>Festival de Jazz (Noviembre)</li>
+                                <li>Celebración del Día de Muertos</li>
+                                <li>Temporada de Tortugas (Mayo-Octubre)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MP03: Actividades -->
+        <div id="mp03" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">Actividades y Entretenimiento - Playa del Carmen</h2>
+                <div>
+                    <select class="form-control" style="width: 200px; display: inline-block;">
+                        <option>Todas las actividades</option>
+                        <option>Deportes acuáticos</option>
+                        <option>Tour cultural</option>
+                        <option>Vida nocturna</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="mockup-content">
+                <div class="activities-grid">
+                    <div class="activity-card">
+                        <div class="activity-image" style="background-color: #a5d6ee;"></div>
+                        <div class="activity-content">
+                            <h3>Buceo en Cenotes</h3>
+                            <p>Explora los famosos cenotes de la Riviera Maya con guías expertos.</p>
+                            <p><strong>Precio:</strong> $800 MXN</p>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Reservar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-image" style="background-color: #9ee7a5;"></div>
+                        <div class="activity-content">
+                            <h3>Tour de Tulum y Cobá</h3>
+                            <p>Visita las ruinas mayas de Tulum y Cobá con transporte incluido.</p>
+                            <p><strong>Precio:</strong> $1200 MXN</p>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Reservar</button>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-card">
+                        <div class="activity-image" style="background-color: #e7d29e;"></div>
+                        <div class="activity-content">
+                            <h3>Tour Culinario</h3>
+                            <p>Prueba la auténtica cocina mexicana en un recorrido por restaurantes locales.</p>
+                            <p><strong>Precio:</strong> $950 MXN</p>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 10px;">Reservar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Más módulos se añadirían aquí con la misma estructura -->
+        
+        <!-- MP04: Recomendador Inteligente -->
+        <div id="mp04" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">Recomendador Inteligente de Destinos</h2>
+            </div>
+            
+            <div class="mockup-content">
+                <div class="recommendation-panel">
+                    <div class="preference-form">
+                        <h3>Preferencias de Viaje</h3>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Tipo de Viaje</label>
+                            <select class="form-control">
+                                <option>Relajante</option>
+                                <option>Aventura</option>
+                                <option>Cultural</option>
+                                <option>Familiar</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Presupuesto</label>
+                            <select class="form-control">
+                                <option>Económico</option>
+                                <option>Moderado</option>
+                                <option>Lujo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Clima Preferido</label>
+                            <select class="form-control">
+                                <option>Cálido</option>
+                                <option>Templado</option>
+                                <option>Fresco</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Intereses</label>
+                            <div>
+                                <label class="filter-checkbox"><input type="checkbox"> Playas</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Historia</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Naturaleza</label>
+                                <label class="filter-checkbox"><input type="checkbox"> Vida Nocturna</label>
+                            </div>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%;">Generar Recomendaciones</button>
+                    </div>
+                    
+                    <div class="recommendation-results">
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #a5d6ee;"></div>
+                            <div class="card-content">
+                                <div class="card-title">Tulum</div>
+                                <div class="card-desc">94% de coincidencia con tus preferencias</div>
+                                <div class="card-footer">
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #9ee7a5;"></div>
+                            <div class="card-content">
+                                <div class="card-title">San Miguel de Allende</div>
+                                <div class="card-desc">89% de coincidencia con tus preferencias</div>
+                                <div class="card-footer">
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-card">
+                            <div class="card-image" style="background-color: #e7d29e;"></div>
+                            <div class="card-content">
+                                <div class="card-title">Puerto Vallarta</div>
+                                <div class="card-desc">87% de coincidencia con tus preferencias</div>
+                                <div class="card-footer">
+                                    <button class="btn btn-primary" style="padding: 5px 10px; font-size: 12px;">Ver detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Placeholder para los demás módulos -->
+        <div id="mp05" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP05: Encuesta de Personalización</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Formulario interactivo con inputs dinámicos para capturar preferencias del usuario: presupuesto, tipo de viaje, idioma, edades.</p>
+            </div>
+        </div>
+        
+        <div id="mp06" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP06: Rutas y Planificación Personalizada</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Interfaz para generar itinerarios personalizados con rutas día a día, recomendaciones por tiempo disponible, transporte, clima y horarios.</p>
+            </div>
+        </div>
+        
+        <div id="mp07" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP07: Restaurantes Cercanos</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Listado de opciones para comer cerca del destino, filtradas por distancia, tipo de comida, precios, reseñas, accesibilidad.</p>
+            </div>
+        </div>
+        
+        <div id="mp08" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP08: Alertas de Precios</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Sistema de alertas para informar sobre precios variables de servicios, con gráficas de evolución de precios y temporadas altas/bajas.</p>
+            </div>
+        </div>
+        
+        <div id="mp09" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP09: Traductor de Contenido</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Interfaz de auto-traducción multilingüe de interfaz y contenidos (ES, EN, FR, PT...).</p>
+            </div>
+        </div>
+        
+        <div id="mp10" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP10: Infraestructura Open Source</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Detalles técnicos sobre las tecnologías abiertas y escalables utilizadas: Next.js, TailwindCSS, APIs públicas, arquitectura headless.</p>
+            </div>
+        </div>
+        
+        <div id="mp11" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP11: Guías Turísticos Certificados</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Directorio de guías locales verificados con fotos, idiomas hablados, información de contacto, reseñas y calificación.</p>
+            </div>
+        </div>
+        
+        <div id="mp12" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP12: Audioguías y Tours Virtuales</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Contenido audio-visual para destinos: podcast, audioguías offline, recorridos 360°, videos cortos.</p>
+            </div>
+        </div>
+        
+        <div id="mp13" class="mockup-container hidden">
+            <div class="mockup-header">
+                <h2 class="mockup-title">MP13: Artesanías y Cultura Local</h2>
+            </div>
+            <div class="mockup-content">
+                <p>Geolocalización de mercados artesanales, recomendaciones culturales auténticas, información sobre ferias y eventos culturales.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegación entre módulos
+            const moduleButtons = document.querySelectorAll('.module-btn');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mockupContainers = document.querySelectorAll('.mockup-container');
+            
+            function showModule(moduleId) {
+                // Ocultar todos los módulos
+                mockupContainers.forEach(container => {
+                    container.classList.add('hidden');
+                });
+                
+                // Mostrar el módulo seleccionado
+                document.getElementById(moduleId).classList.remove('hidden');
+                
+                // Actualizar botones activos
+                moduleButtons.forEach(btn => {
+                    if (btn.getAttribute('data-target') === moduleId) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+            }
+            
+            // Event listeners para los botones de módulos
+            moduleButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetModule = this.getAttribute('data-target');
+                    showModule(targetModule);
+                });
+            });
+            
+            // Event listeners para los enlaces de navegación
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetModule = this.getAttribute('data-target');
+                    showModule(targetModule);
+                    
+                    // También activar el botón correspondiente
+                    moduleButtons.forEach(btn => {
+                        if (btn.getAttribute('data-target') === targetModule) {
+                            btn.classList.add('active');
+                        } else {
+                            btn.classList.remove('active');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
